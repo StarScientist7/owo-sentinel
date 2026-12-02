@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.OwoSentinel" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:colorAccent">#2E7D6F</item>
+        <item name="android:windowBackground">@color/seal_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/seal_bg</item>
+    </style>
+</resources>
