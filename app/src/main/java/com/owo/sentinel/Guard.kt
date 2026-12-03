@@ -90,6 +90,7 @@ object Guard {
 
     /** gather location + battery, then SMS (optional) and encrypted push */
     fun alert(c: Context, type: String, replyTo: String?, sendSms: Boolean, reason: String = "") {
+        Love.saved(c)
         val p = Store.p(c)
         val loc = location(c)
         val sims = sims(c) ?: emptyList()

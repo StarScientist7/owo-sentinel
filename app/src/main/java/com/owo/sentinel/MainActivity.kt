@@ -117,7 +117,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        Updater.resume(this)
+        Updater.resume(this); Love.resume(this)
         Updater.check(this, "owo-sentinel", false) { it?.let { r -> offerUpdate(r) } }
         refresh()
     }
@@ -239,12 +239,13 @@ class MainActivity : Activity() {
         if (missing() == listOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION)) fixPermissions()
     }
 
+    override fun onPause() { Love.pause(this); super.onPause() }
+
     // ---------------------------------------------------------------- about, support, updates
     private fun about() = aboutSheet("OWO Sentinel", "Guards your SIM cards. Finds your phone.",
         "If someone swaps your SIM card, Sentinel texts your trusted number with the phone's location, and keeps reporting for a day. " +
             "Text OWO LOCATE and your PIN to the phone to find it.",
-        listOf("YOUR DATA" to "Reports are end-to-end encrypted; only your paired laptop can read them"),
-        "StarScientist7/owo-sentinel", onUpdate = { checkUpdates() }, onSupport = { supportSheet() })
+        listOf(), "StarScientist7/owo-sentinel", onUpdate = { checkUpdates() }, onSupport = { supportSheet() }, love = true)
 
     private fun supportSheet() {
         val (dlg, box) = openSheet()

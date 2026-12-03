@@ -274,7 +274,7 @@ fun Activity.ask(title: String, msg: String, yes: String, no: String, onYes: () 
 }
 
 fun Activity.aboutSheet(name: String, tagline: String, blurb: String, rows: List<Pair<String, String>>, repo: String,
-                        onUpdate: (() -> Unit)? = null, onSupport: (() -> Unit)? = null) {
+                        onUpdate: (() -> Unit)? = null, onSupport: (() -> Unit)? = null, love: Boolean = false) {
     val (dlg, box) = openSheet()
     box.addView(ImageView(this).apply { setImageResource(applicationInfo.icon) }, lin(dpi(64), dpi(64)))
     box.addView(label(name, 28f, Pal.ink, Fonts.serifMed), lin(WRAP, WRAP).apply { topMargin = dpi(8) })
@@ -283,6 +283,7 @@ fun Activity.aboutSheet(name: String, tagline: String, blurb: String, rows: List
     box.addView(label(tagline, 16f, Pal.muted, Fonts.serifIt).apply { gravity = Gravity.CENTER }, lin(WRAP, WRAP).apply { topMargin = dpi(6) })
     box.addView(label(blurb, 14.5f, alpha(Pal.ink, 0.8f)).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.3f) },
         lin(MATCH, WRAP).apply { topMargin = dpi(12) })
+    if (love) box.addView(loveCard(dlg), lin(MATCH, WRAP).apply { topMargin = dpi(16) })
     box.addView(View(this), lin(1, dpi(14)))
     val all = listOf("MADE BY" to "STAR (Primeline) · Uganda 🇺🇬", "PART OF" to "The OWO apps") + rows +
         listOf("FONTS" to "IBM Plex Serif & Plex Mono (SIL Open Font Licence)", "SOURCE" to "github.com/$repo")
