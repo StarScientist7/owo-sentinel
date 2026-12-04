@@ -235,7 +235,9 @@ class MainActivity : Activity() {
         }
         trusted.setText(p.getString("trusted", ""))
 
-        val base = Guard.baseline(this)
+        // test copy only: made-up SIM cards for screenshots (no real carrier names, no permissions needed)
+        val demo = if (BuildConfig.DEBUG && p.getBoolean("demo", false)) listOf("1|Home", "2|Work") else null
+        val base = demo ?: Guard.baseline(this)
         val lostUntil = p.getLong("lostUntil", 0)
         val lost = lostUntil > System.currentTimeMillis()
         seal.armed = base != null; seal.alert = lost
@@ -252,7 +254,7 @@ class MainActivity : Activity() {
         armBtn.text = if (base == null) "Arm: learn these SIM cards" else "Re-learn SIM cards"
 
         sims.removeAllViews()
-        val now = Guard.sims(this)
+        val now = demo ?: Guard.sims(this)
         if (now == null) sims.addView(label("Allow the phone permission to see the SIM cards.", 14f, Pal.muted, Fonts.serifIt))
         else if (now.isEmpty()) sims.addView(label("No SIM card in the phone.", 14f, Pal.muted, Fonts.serifIt))
         else for (s in now) {
@@ -399,6 +401,8 @@ class MainActivity : Activity() {
                 "need" -> { owo.react("need"); owoSay(OwoLines.need(), true) }
                 "morning" -> owoSay(OwoLines.morning(), true)
                 "fact" -> owoSay(OwoLines.fact(), true)
+                "demo" -> { Store.p(this).edit().putBoolean("demo", true).putString("topic", "demo").putString("pin", "0000")
+                    .putLong("lastCheck", System.currentTimeMillis() - 4 * 60_000).putString("lastEvent", "Checked · all SIMs known").commit(); refresh() }
                 "tour" -> tour()
                 "welcome" -> Tour.welcome(this, "OWO Sentinel") { tour() }
                 "tip" -> { tipSlot.removeAllViews(); tipSlot.addView(Tour.tipCard(this, scroll, (tips().firstOrNull { it.id.startsWith("promo") } ?: tips().first())),
