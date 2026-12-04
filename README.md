@@ -15,7 +15,9 @@ Part of the **OWO** family, alongside [OWO Planner](https://github.com/StarScien
 - **Find it from any phone:** text `OWO LOCATE <your PIN>` to your phone and it replies with its location.
 - **Encrypted reports** to a paired laptop (AES-GCM over ntfy.sh), using the companion `sentinel` script. SMS alerts and OWO LOCATE work without it.
 - **Security-document look:** a guilloche seal that turns and gets an ARMED stamp, SIM cards drawn as ID cards, passport-style fields. Follows the phone's light / dark mode.
-- **Updates itself** when a new version is out.
+- **Meet OWO:** a little border officer in a peaked cap patrols the header. He inspects SIM cards with a magnifying glass, stamps CHECKED, keeps lookout with binoculars, radios in and dozes on the night shift. He salutes when you arm Sentinel, and in lost mode a red light flashes on his cap. Tap him to say hi, or pick him up and drop him.
+- **A short tour** on first open, plus occasional "did you know?" tips.
+- **Updates itself** when a new version is out. On free Wi-Fi it downloads the update in the background, so installing is one tap.
 
 ## Set up
 
@@ -34,17 +36,17 @@ Only use OWO Sentinel on your own phone. It sends the phone's location to the nu
 
 Your trusted number, PIN and SIM details stay on your phone. Alert reports are end-to-end encrypted, so only your paired laptop can read them. No account, no ads, no location tracking.
 
-To power the **♥ love tracker** in About (how many phones use OWO Sentinel right now, and ever), the app sends a few **anonymous** numbers to the OWO stats server (Google Firebase):
+So the developer can see how many phones use OWO Sentinel (right now, and ever), the app sends a few **anonymous** numbers to the OWO stats server (Google Firebase):
 
 - a random ID made on first launch (not linked to your name, number, Google account or phone serial)
 - once a day: the app version, your country (from the mobile network or SIM, not GPS), phone model, Android version, how many times you opened the app, and how many alerts it sent that day
-- while the app is on screen: a tiny "I'm here" ping every minute (a few KB per hour)
+- while the app is on screen: a tiny "I'm here" ping every 3 seconds, so the live count stays accurate (about 2 MB per hour of screen time; nothing when the app is closed)
 
-Only the developer can read the daily numbers; other phones only see the two totals in the love tracker.
+Only the developer can read these numbers.
 
 ## Support OWO ♥
 
-OWO apps are free, with no ads, made by one person in Uganda. If one of them made your day easier, a small tip helps keep them coming:
+OWO apps are free, with no ads, made by one person. If one of them made your day easier, a small tip helps keep them coming:
 
 **MTN Mobile Money: 0780 449828**
 

@@ -24,6 +24,7 @@ object Jobs {
     private var oneOff = 100
 
     fun schedulePeriodic(c: Context) {
+        if (BuildConfig.DEBUG) return              // the OWO test copy never watches SIMs or sends anything
         val js = c.getSystemService(JobScheduler::class.java)
         if (js.getPendingJob(PERIODIC) != null) return
         js.schedule(JobInfo.Builder(PERIODIC, ComponentName(c, GuardJob::class.java))
@@ -32,6 +33,7 @@ object Jobs {
 
     /** run now-ish in the guard process: type = check | locate | test */
     fun runNow(c: Context, type: String, to: String? = null, sms: Boolean = true) {
+        if (BuildConfig.DEBUG) return
         val extras = PersistableBundle().apply {
             putString("type", type); putString("to", to); putBoolean("sms", sms)
         }
