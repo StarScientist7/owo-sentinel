@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- only what Sentinel uses: lock the screen (OWO LOCK) and hear about wrong unlock codes (thief photo) -->
+<device-admin>
+    <uses-policies>
+        <force-lock />
+        <watch-login />
+        <wipe-data />
+    </uses-policies>
+</device-admin>

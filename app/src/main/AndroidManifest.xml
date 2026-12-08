@@ -9,6 +9,12 @@
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- find my phone: ring, lost note, thief photo -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
     <!-- in-app updater -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
@@ -20,7 +26,7 @@
         <package android:name="com.owo.volt" />
     </queries>
 
-    <application
+    <application android:name=".OwoApp"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
@@ -60,5 +66,31 @@
             android:permission="android.permission.BIND_JOB_SERVICE"
             android:process=":guard" android:directBootAware="true" />
         <receiver android:name=".UpdateReceiver" android:exported="false" />
+        <receiver android:name=".StopReceiver" android:exported="false" android:process=":guard" android:directBootAware="true" />
+        <receiver android:name=".Admin" android:exported="true" android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:description="@string/admin_desc" android:label="@string/app_name">
+            <meta-data android:name="android.app.device_admin" android:resource="@xml/device_admin" />
+            <intent-filter><action android:name="android.app.action.DEVICE_ADMIN_ENABLED" /></intent-filter>
+        </receiver>
+        <activity android:name=".SnapActivity" android:exported="false" android:excludeFromRecents="true"
+            android:showWhenLocked="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <service android:name=".LoveJob" android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver android:name=".GuardWidget" android:exported="false" android:label="Guard status">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_guard_widget" />
+        </receiver>
+        <receiver android:name=".SimWidget" android:exported="false" android:label="SIM watch">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_sim_widget" />
+        </receiver>
+        <receiver android:name=".FoundWidget" android:exported="false" android:label="If found">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_found_widget" />
+        </receiver>
+            <!-- Share > Send the app itself: serves the copied APK to the app the user picks -->
+        <provider android:name=".ApkProvider" android:authorities="${applicationId}.apkshare"
+            android:exported="false" android:grantUriPermissions="true" />
     </application>
 </manifest>

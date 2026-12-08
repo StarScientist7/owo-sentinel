@@ -1,1 +1,2 @@
-<resources><string name="app_name">OWO Sentinel</string></resources>
+<resources><string name="app_name">OWO Sentinel</string>    <string name="admin_desc">Lets OWO Sentinel lock the screen when you text OWO LOCK, take a photo of whoever gets the unlock code wrong, and erase the phone when you text OWO ERASE (each only if you turn it on).</string>
+</resources>

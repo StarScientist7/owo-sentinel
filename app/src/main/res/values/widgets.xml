@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_guard_widget_desc">Is Sentinel guarding this phone</string>
+    <string name="w_sim_widget_desc">The SIM cards on file</string>
+    <string name="w_found_widget_desc">Your trusted number for an honest finder</string>
+</resources>

@@ -16,8 +16,8 @@ android {
         applicationId = "com.owo.sentinel"
         minSdk = 30
         targetSdk = 34
-        versionCode = 5
-        versionName = "2.0"
+        versionCode = 6
+        versionName = "2.1"
     }
     signingConfigs {
         if (keyProps.containsKey("storeFile")) create("release") {
@@ -29,7 +29,6 @@ android {
     }
     buildTypes {
         release { isMinifyEnabled = false; signingConfigs.findByName("release")?.let { signingConfig = it } }
-        create("restore") { initWith(getByName("release")); isDebuggable = true; matchingFallbacks += listOf("release") }
         // test copy (com.owo.sentinel.test) sits beside the real app; only it accepts the OWO test hook
         getByName("debug") { applicationIdSuffix = ".test"; versionNameSuffix = "-test" }
     }
