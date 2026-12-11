@@ -481,16 +481,25 @@ class Owo(c: Context, private val portrait: Boolean = false) : View(c) {
     /** teal peaked officer's cap with a gold badge; a red light on top in lost mode; pulled over his eyes when napping */
     private fun drawCap(c: Canvas, cx: Float, cy: Float, fx: Float, r: Float, napping: Boolean) {
         val down = if (napping) r * 0.32f else 0f
-        val teal = if (Pal.dark) 0xFF2F8C7C.toInt() else 0xFF2E7D6F.toInt(); val band = 0xFF1D2A26.toInt()
+        val chief = Perk.on        // Gold Crown: Chief Officer, navy cap, gold band and braid, shoulder boards
+        val teal = if (chief) 0xFF1B2A44.toInt() else if (Pal.dark) 0xFF2F8C7C.toInt() else 0xFF2E7D6F.toInt(); val band = if (chief) 0xFFD4A537.toInt() else 0xFF1D2A26.toInt()
+        if (chief && !napping) { p.style = Paint.Style.FILL
+            for (side in listOf(-1f, 1f)) { p.color = 0xFF1B2A44.toInt(); rr.set(cx + side * r * 0.8f - r * 0.22f, cy + r * 0.48f, cx + side * r * 0.8f + r * 0.22f, cy + r * 0.66f); c.drawRoundRect(rr, d(1.5f), d(1.5f), p)
+                p.color = 0xFFE6C15A.toInt(); rr.set(cx + side * r * 0.8f - r * 0.22f, cy + r * 0.58f, cx + side * r * 0.8f + r * 0.22f, cy + r * 0.64f); c.drawRect(rr, p) } }
         p.style = Paint.Style.FILL; p.color = teal
         rr.set(cx - r * 1.05f, cy - r * 1.28f + down, cx + r * 1.05f, cy - r * 0.62f + down); c.drawOval(rr, p)          // crown
         p.color = band; rr.set(cx - r * 0.9f, cy - r * 0.86f + down, cx + r * 0.9f, cy - r * 0.6f + down); c.drawRect(rr, p)   // band
         // the visor sticks out on the side he faces
+        if (chief) p.color = 0xFF0F1626.toInt()                                                               // chief's visor: black patent
         path.reset(); val vx = cx + face * r * 0.2f
         path.moveTo(vx - r * 0.75f, cy - r * 0.6f + down); path.quadTo(vx + face * r * 0.5f, cy - r * 0.36f + down, vx + face * r * 1.15f, cy - r * 0.52f + down)
         path.lineTo(vx + face * r * 1.05f, cy - r * 0.62f + down); path.lineTo(vx - r * 0.75f, cy - r * 0.66f + down); path.close(); c.drawPath(path, p)
+        if (chief) { p.style = Paint.Style.STROKE; p.strokeWidth = d(1.3f); p.color = 0xFFE6C15A.toInt()     // gold braid on the visor
+            path.reset(); path.moveTo(vx - r * 0.6f, cy - r * 0.58f + down); path.quadTo(vx + face * r * 0.45f, cy - r * 0.4f + down, vx + face * r * 1.0f, cy - r * 0.53f + down); c.drawPath(path, p)
+            p.strokeWidth = d(0.8f); p.color = 0xFFFFF0B0.toInt(); for (i in 0..4) { val bx = cx - r * 0.75f + i * r * 0.37f; c.drawLine(bx, cy - r * 0.84f + down, bx + r * 0.12f, cy - r * 0.62f + down, p) }
+            p.style = Paint.Style.FILL }
         p.color = Pal.gold; val bx = fx; val by = cy - r * 0.98f + down                                        // badge
-        path.reset(); for (i in 0 until 10) { val a = -PI / 2 + i * PI / 5; val rad = if (i % 2 == 0) r * 0.2f else r * 0.09f
+        path.reset(); for (i in 0 until 10) { val a = -PI / 2 + i * PI / 5; val rad = (if (i % 2 == 0) r * 0.2f else r * 0.09f) * (if (chief) 1.3f else 1f)
             val px = bx + (rad * cos(a)).toFloat(); val py = by + (rad * sin(a)).toFloat(); if (i == 0) path.moveTo(px, py) else path.lineTo(px, py) }
         path.close(); c.drawPath(path, p)
         if (alert) {                                                                                           // the red light

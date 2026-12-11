@@ -28,6 +28,9 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
+/** Sentinel's perk for the Gold Crown (20 friends): OWO's Chief Officer uniform and a gold border stamp */
+object Perk { var on = false }
+
 object Pal {
     var dark = false
     var bg = 0; var card = 0; var ink = 0; var muted = 0; var line = 0
@@ -42,6 +45,7 @@ object Pal {
             bg = c(0xFFEEF0E6); card = c(0xFFF8F9F3); ink = c(0xFF1D2A26); muted = c(0xFF6F7A73); line = c(0xFFD6DBCC)
             teal = c(0xFF2E7D6F); green = c(0xFF1F7A4D); gold = c(0xFFB08D3C); red = c(0xFFC0392B); onTeal = c(0xFFF8F9F3)
         }
+        Perk.on = Love.friends(ctx) >= 20
     }
 }
 
@@ -162,9 +166,10 @@ class Guilloche(ctx: Context) : View(ctx) {
         // the stamp
         if (armed || alert) {
             c.save(); c.translate(cx + r * 0.42f, cy + r * 0.52f); c.rotate(-11f)
-            val sc = if (alert) Pal.red else Pal.green
+            val chief = Perk.on && !alert                     // Gold Crown: the chief's gold border stamp
+            val sc = if (alert) Pal.red else if (chief) (if (Pal.dark) 0xFFE6C15A.toInt() else 0xFFB8892A.toInt()) else Pal.green
             txt.typeface = Fonts.monoMed; txt.textSize = r * 0.12f; txt.letterSpacing = 0.2f; txt.color = alpha(sc, 0.88f)
-            val word = if (alert) "ALERT" else "ARMED"
+            val word = if (alert) "ALERT" else if (chief) "★ ARMED ★" else "ARMED"
             val w = txt.measureText(word) / 2 + r * 0.07f; val hh = r * 0.11f
             p.color = alpha(sc, 0.88f); p.strokeWidth = context.dp(2f)
             c.drawRoundRect(-w, -hh, w, hh * 0.75f, context.dp(4f), context.dp(4f), p)

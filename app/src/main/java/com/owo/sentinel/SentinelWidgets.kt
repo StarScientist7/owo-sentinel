@@ -8,7 +8,7 @@ import android.graphics.Path
 /** Sentinel's widgets: passport pages (sharp corners, serif + mono), teal stamps, gold and red marks. */
 private fun Canvas.page(w: Float, h: Float) = card(w, h, Pal.card, 6f, Pal.line)
 /** a scanner's glow (teal, badge gold, teal) rising into the space below [end] */
-private fun Canvas.scan(w: Float, h: Float, end: Float) = glow(w, h, h - 2f, end + 8f, intArrayOf(Pal.teal, Pal.gold, Pal.teal), 6f, 0x58)
+private fun Canvas.scan(w: Float, h: Float, end: Float) = glow(w, h, h - 2f, end + 8f, (if (Perk.on) intArrayOf(0xFFB8860B.toInt(), 0xFFFFE08A.toInt(), 0xFFB8860B.toInt()) else intArrayOf(Pal.teal, Pal.gold, Pal.teal)), 6f, 0x58)
 
 private enum class Mode { ARMED, STANDBY, ALERT }
 private fun mode(c: Context): Mode {

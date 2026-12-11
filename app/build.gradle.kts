@@ -16,8 +16,8 @@ android {
         applicationId = "com.owo.sentinel"
         minSdk = 30
         targetSdk = 34
-        versionCode = 8
-        versionName = "2.1.2"
+        versionCode = 9
+        versionName = "2.2"
     }
     signingConfigs {
         if (keyProps.containsKey("storeFile")) create("release") {
