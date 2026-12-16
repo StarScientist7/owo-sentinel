@@ -13,11 +13,13 @@ android {
     namespace = "com.owo.sentinel"
     compileSdk = 34
     defaultConfig {
+        // Play build: ./gradlew bundleRelease -Pplay=true (no self-updater, no install permission)
+        buildConfigField("boolean", "PLAY", (project.findProperty("play") == "true").toString())
         applicationId = "com.owo.sentinel"
         minSdk = 30
         targetSdk = 34
-        versionCode = 9
-        versionName = "2.2"
+        versionCode = 10
+        versionName = "2.2.1"
     }
     signingConfigs {
         if (keyProps.containsKey("storeFile")) create("release") {
@@ -33,6 +35,9 @@ android {
         getByName("debug") { applicationIdSuffix = ".test"; versionNameSuffix = "-test" }
     }
     buildFeatures { buildConfig = true }
+    if (project.findProperty("play") == "true") sourceSets.getByName("release").manifest.srcFile("src/play/AndroidManifest.xml")
+    // STAR rule: a Play build must NEVER become a website/GitHub APK
+    if (project.findProperty("play") == "true") gradle.taskGraph.whenReady { if (allTasks.any { it.project == project && it.name.matches(Regex("package(Release|Debug)")) }) throw GradleException("Play builds are .aab only: run bundleRelease -Pplay=true. Website APKs come from a normal build.") }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

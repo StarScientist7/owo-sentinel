@@ -721,10 +721,9 @@ class MainActivity : Activity() {
         box.addView(label("Support OWO", 28f, Pal.ink, Fonts.serifMed))
         box.addView(label(Support.NOTE, 14.5f, alpha(Pal.ink, 0.8f)).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.3f) },
             lin(MATCH, WRAP).apply { topMargin = dpi(10) })
-        box.addView(caps(Support.NETWORK, Pal.teal), lin(WRAP, WRAP).apply { topMargin = dpi(20) })
-        box.addView(label(Support.NUMBER, 30f, Pal.ink, Fonts.monoMed), lin(WRAP, WRAP).apply { topMargin = dpi(2) })
-        box.addView(btn("Send with MTN MoMo") { Support.dial(this) }, lin(MATCH, WRAP).apply { topMargin = dpi(16) })
-        box.addView(btn("Copy number", Btn.OUTLINE) { Support.copy(this) }, lin(MATCH, WRAP).apply { topMargin = dpi(10) })
+        box.addView(label(Support.SOON, 14.5f, alpha(Pal.ink, 0.8f)).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.25f) },
+            lin(MATCH, WRAP).apply { topMargin = dpi(14) })
+        box.addView(btn("Tell a friend") { dlg.dismiss(); shareSheet() }, lin(MATCH, WRAP).apply { topMargin = dpi(16) })
         dlg.show()
     }
 
