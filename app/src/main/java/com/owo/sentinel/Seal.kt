@@ -305,7 +305,7 @@ fun Activity.aboutSheet(name: String, tagline: String, blurb: String, rows: List
     fun TextView.small() = apply { textSize = 14f; setPadding(paddingLeft, dpi(11), paddingRight, dpi(11)) }   // slimmer buttons
     onSupport?.let { f -> (btn("Support & feedback ♥") { dlg.dismiss(); f() }.small()).let { b -> box.addView(b, lin(MATCH, WRAP).apply { topMargin = dpi(18) })
         stops += Stop("support & feedback", "Tell OWO what you think (an idea, a bug, a kind word), straight to the person who makes it. And if OWO helps you, a small tip is welcome. Totally optional.", { listOf(b) }) } }
-    box.addView(Love.shareRow(this, { t, s, c -> label(t, s, c) }, Pal.ink, Pal.muted, Pal.teal, Pal.line))
+    box.addView(Love.shareRow(this, { t, s, c -> label(t, s, c) }, Pal.ink, Pal.muted, Pal.teal, Pal.line, ask = { off -> countsOffSheet(off) }))
     // the little tools: one row of drawn tiles instead of a stack of buttons (room for more later, same height)
     val tools = LinearLayout(this)
     val doodles = mutableListOf<Doodle>()
@@ -336,4 +336,14 @@ fun Activity.aboutSheet(name: String, tagline: String, blurb: String, rows: List
     if (Tour.aboutNext) { Tour.aboutNext = false
         box.postDelayed({ touring = true
             Tour.run(this, box.parent as ScrollView, stops, onEnd = { touring = false }, root = dlg.findViewById(android.R.id.content)) }, 450) }
+}
+
+/** the tiny "why" before counts go off, in this app's own sheet style */
+fun Activity.countsOffSheet(off: () -> Unit) {
+    val (dlg, box) = openSheet()
+    box.addView(label("Before you switch off…", 26f, Pal.ink, Fonts.serifMed))
+    box.addView(label(Love.WHY, 15f, Pal.ink, Fonts.serif).apply { setLineSpacing(0f, 1.3f) }, lin(MATCH, WRAP).apply { topMargin = dpi(12) })
+    box.addView(btn("Keep sharing ♥") { dlg.dismiss() }, lin(MATCH, WRAP).apply { topMargin = dpi(18) })
+    box.addView(label("Switch off", 15f, Pal.muted, Fonts.serif).apply { gravity = Gravity.CENTER; setPadding(0, dpi(14), 0, dpi(6)); setOnClickListener { dlg.dismiss(); off() } }, lin(MATCH, WRAP))
+    dlg.show()
 }
